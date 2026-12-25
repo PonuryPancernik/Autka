@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="Plansza gry"></canvas>
+
+<div id="hud" hidden>
+  <div class="top" id="bar">
+    <div class="stat"><b id="score">0</b><span>paczek</span></div>
+    <div class="stat"><b id="day">1</b><span>dzień</span><i class="bar"><i id="dayBar"></i></i></div>
+    <div class="grow"></div>
+    <button id="pause" title="Pauza (spacja)">Pauza</button>
+    <button id="speed" title="Tempo (F)">1×</button>
+    <button id="turn" title="Klawisze Q i E, płynnie: przytrzymaj A lub D">Obróć</button>
+    <button id="mute" title="Dźwięk (M)">Dźwięk: tak</button>
+    <button id="quit">Menu</button>
+  </div>
+  <div id="low">
+  <p id="msg" role="status"></p>
+  <div class="tools" role="toolbar" aria-label="Narzędzia">
+    <button data-tool="road" title="Klawisz 1"><span>Droga</span><b id="nRoad"></b></button>
+    <button data-tool="one" title="Klawisz 4: przeciągnij w kierunku jazdy"><span>Jednokierunkowa</span><b>→</b></button>
+    <button data-tool="erase" title="Klawisz 2 lub prawy przycisk myszy"><span>Usuń</span><b>×</b></button>
+    <button data-tool="light" title="Klawisz 3: kliknij skrzyżowanie"><span>Światła</span><b id="nLight"></b></button>
+    <button data-tool="round" title="Klawisz 5: kliknij miejsce na rondo 2×2"><span>Rondo</span><b id="nRound"></b></button>
+    <button data-tool="high" title="Klawisz 6: przeciągnij od początku do końca"><span>Autostrada</span><b id="nHigh"></b></button>
+    <div class="count"><span>Mosty</span><b id="nBridge"></b></div>
+  </div>
+  </div>
+</div>
+
+<section id="menu" class="panel">
+  <h1>Auto</h1>
+  <p class="lead">Połącz garaże z fabrykami tego samego koloru. Kurierzy pojadą sami.</p>
+  <ul>
+    <li><b>Przeciągnij</b>, żeby zbudować drogę. <b>Prawy przycisk</b> ją usuwa, a pola wracają do Ciebie.</li>
+    <li><b>Kółko myszy</b> przybliża, <b>A i D</b> obracają kamerę, a wciśnięte kółko przesuwa widok.</li>
+    <li><b>Ruchliwe drogi są szybsze.</b> Im więcej aut jeździ daną trasą, tym szybciej ją pokonują.</li>
+    <li><b>Jednokierunkowe są o 30% szybsze.</b> Przeciągnij po drodze w stronę jazdy, ale zostaw autom powrót.</li>
+    <li><b>Do fabryki wjeżdża się przez bramę</b> ze strzałką. Podwójna fabryka ma dwa kolory i osobną bramę dla każdego.</li>
+    <li><b>Zdarzają się wypadki</b>, od pękniętej opony po karambol. Droga jest wtedy zamknięta, aż służba posprząta, więc przyda się objazd.</li>
+    <li><b>Skrzyżowania spowalniają.</b> Pomogą światła, rondo albo autostrada nad miastem. Jeśli fabryka za długo jest przepełniona, gra się kończy.</li>
+  </ul>
+  <div id="saves"></div>
+  <div id="maps"></div>
+</section>
+
+<section id="gift" class="panel" hidden>
+  <h2 id="giftTitle"></h2>
+  <p class="lead">Dostajesz 9 pól drogi. Wybierz coś jeszcze:</p>
+  <div id="gifts"></div>
+</section>
+
+<section id="end" class="panel" hidden>
+  <h2>Fabryka się zapchała</h2>
+  <p class="lead" id="endText"></p>
+  <div class="row"><button id="again" class="main">Jeszcze raz</button><button id="toMenu">Zmień mapę</button></div>
+</section>
+
+<script src="sim.js"></script>
+<script src="render3d.js"></script>
+<script src="models.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
