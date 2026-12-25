@@ -4,7 +4,9 @@ Przeglądarkowa gra 3D o budowaniu dróg. Łączysz garaże z fabrykami tego sam
 
 ## Jak zagrać
 
-Pobierz repozytorium i otwórz `index.html` w przeglądarce z WebGL 2. Nic nie trzeba instalować, gra działa też bez internetu.
+**[Zagraj w przeglądarce](https://ponurypancernik.github.io/Autka/)**
+
+Możesz też pobrać repozytorium i otworzyć `index.html` w przeglądarce z WebGL 2. Nic nie trzeba instalować, a pobrana gra działa też bez internetu.
 
 ## Co jest w grze
 
